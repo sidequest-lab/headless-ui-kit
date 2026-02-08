@@ -37,47 +37,50 @@ function DemoContent() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 flex items-center justify-center px-4">
-      <div className="relative w-full max-w-lg">
-        {/* Main Surface */}
-        <Card.Root className="rounded-2xl border border-neutral-800 bg-neutral-900 p-8 shadow-xl">
-          <Card.Header className="mb-6">
+    <main className="min-h-screen bg-neutral-950 flex items-center justify-center px-6 py-16">
+      <div className="w-full max-w-lg">
+        <Card.Root className="rounded-2xl border border-neutral-800 bg-neutral-900 px-10 py-9 shadow-xl">
+          {/* Header */}
+          <Card.Header className="mb-8">
             <h1 className="text-2xl font-semibold text-neutral-100">
               Headless UI Demo
             </h1>
-            <p className="mt-1 text-sm text-neutral-400">
+            <p className="mt-2 text-sm text-neutral-400 leading-relaxed">
               Demonstration of reusable, headless components
             </p>
           </Card.Header>
 
-          <Card.Body className="space-y-5">
-            <Input
-              label="Name"
-              placeholder="Enter your name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              helperText="This will be shown publicly"
-              className="
-                w-full rounded-md bg-neutral-950 border border-neutral-700
-                px-3 py-2 text-sm text-neutral-100
-                focus:outline-none focus:ring-2 focus:ring-indigo-500
-              "
-            />
+          {/* Body */}
+          <Card.Body className="space-y-6">
+            <div className="space-y-2">
+              <Input
+                label="Name"
+                placeholder="Enter your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                helperText="This will be shown publicly"
+                className="
+                  w-full rounded-md bg-neutral-950 border border-neutral-700
+                  px-3 py-2.5 text-sm text-neutral-100
+                  focus:outline-none focus:ring-2 focus:ring-indigo-500
+                "
+              />
+            </div>
           </Card.Body>
 
-          <Card.Footer className="mt-8 flex justify-end">
+          {/* Footer */}
+          <Card.Footer className="mt-10 flex justify-center">
             <Button
               onClick={handleSave}
               loading={loading}
               className="
                 inline-flex items-center justify-center
-                rounded-md bg-indigo-600 px-5 py-2.5
+                rounded-md bg-indigo-600 px-6 py-2.5
                 text-sm font-medium text-white
-                hover:bg-indigo-500
-                transition
+                hover:bg-indigo-500 transition
                 disabled:opacity-50
-                data-[loading]:opacity-70
-              "
+                data-loading:opacity-70
+                "
             >
               Save profile
             </Button>
@@ -85,7 +88,7 @@ function DemoContent() {
         </Card.Root>
 
         {/* Toasts */}
-        <div className="absolute top-full left-0 right-0 mt-4 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <ToastViewport />
         </div>
       </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "../themes/brand-a.css";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -25,7 +24,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {/* <body data-theme="brand-a">{children}</body> */}
         {children}
       </body>
     </html>
