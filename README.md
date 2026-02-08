@@ -1,135 +1,135 @@
-# Turborepo starter
+# Headless UI Components & Theming Demo
 
-This Turborepo starter is maintained by the Turborepo core team.
+This repository demonstrates the design and usage of a headless UI component library and a consumer application that applies its own styling and theming without modifying the library source.
 
-## Using this example
+The goal of this project is to showcase architecture, contracts, accessibility, and long-term maintainability, not visual design or framework preferences.
 
-Run the following command:
+## Overview
 
-```sh
-npx create-turbo@latest
+The project is structured as a monorepo using Turborepo and Bun:
+
+- A headless UI library built with React + TypeScript
+- A Next.js demo app that consumes the library and applies styling using Tailwind CSS
+- Clear separation between behavior and presentation
+
+The same components can be reused across multiple applications with different visual styles.
+
+## Repository Structure
+
+```bash
+apps/
+    web/ → Next.js demo application
+packages/
+    ui/ → Headless UI component library
 ```
 
-## What's inside?
+`packages/ui`
 
-This Turborepo includes the following packages/apps:
+- Pure React + TypeScript
+- No CSS, no Tailwind, no visual decisions
+- Exposes behavior, accessibility, and state only
+- Can be built and published as a standalone package
 
-### Apps and Packages
+`apps/web`
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- Next.js application (App Router)
+- Applies styling using Tailwind CSS
+- Demonstrates component usage and theming
+- Responsible for layout, spacing, colors, and branding
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+## Headless Design Principles
 
-### Utilities
+All components in the UI library follow the same rules:
 
-This Turborepo has some additional tools already setup for you:
+- Define structure and behavior, not appearance
+- Use semantic HTML and accessibility attributes
+- Expose state via props and data-\* attributes
+- Accept className for consumer-controlled styling
+- No CSS or styling dependencies inside the library
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+This ensures components remain reusable, flexible, and safe to evolve over time.
 
-### Build
+## Components Included
 
-To build all apps and packages, run the following command:
+### Button
 
-```
-cd my-turborepo
+- Disabled state
+- Loading/busy state
+- Keyboard accessible
+- Exposes state for styling via data-\*
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
+### Card
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
+- Composable structure (Header, Body, Footer)
+- Optional interactive usage
+- No layout or spacing assumptions
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### Input
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+- Label association
+- Helper text
+- Error state
+- Proper aria-\* relationships
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+### Toast / Notification
 
-### Develop
+- Context-based API
+- Accessible live region
+- Consumer-controlled rendering and styling
+- No visual assumptions
 
-To develop all apps and packages, run the following command:
+## Styling & Theming
 
-```
-cd my-turborepo
+The UI library contains no styling.
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+All styling is handled by the consumer application:
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
+- Tailwind CSS is used only in the Next.js app
+- Layout, spacing, colors, and themes live entirely outside the library
+- Components adapt visually without any library changes
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+This proves that the same components can support multiple brands or themes across projects.
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+## Running the Project
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+### Prerequisites
 
-### Remote Caching
+- Bun installed
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+### Install dependencies
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+From the repository root:
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+```bash
+bun install
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+Run the development environment
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+```bash
+bun run dev
 ```
 
-## Useful Links
+Then open:
 
-Learn more about the power of Turborepo:
+```bash
+http://localhost:3000/
+```
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+## Using the UI Library
+
+The demo app consumes the UI library the same way an external project would:
+
+```bash
+import { Button, Card, Input } from "@repo/ui";
+```
+
+No deep imports, no access to internal files.
+Only the public API defined by the library is available.
+
+## Design Decisions
+
+- Turborepo is used only for development and build orchestration
+- The UI library is framework-agnostic and publishable
+- The demo app proves reuse without modifying the library
+- Styling is intentionally simple to keep focus on architecture
